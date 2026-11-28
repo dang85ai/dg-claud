@@ -5,8 +5,8 @@ import { PublicShell } from "@/components/PublicShell";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Soccer Drills for Girls Ages 6–8 | Caledon United FC",
-  description: "Try five illustrated soccer drills and a 15-minute home practice for girls ages 6–8, with small-space options and easy variations.",
+  title: "At-Home Soccer Training | Caledon United FC 2018 Girls",
+  description: "Explore four at-home soccer training sessions for age 8, plus five individual drills and a 15-minute practice for Caledon United FC 2018 Girls.",
   path: "/train-at-home",
   absoluteTitle: true,
   previewImage: { url: "/assets/social/train-at-home.jpg", width: 1200, height: 630, alt: "Illustration of a young player dribbling through cones" }
@@ -52,6 +52,37 @@ const session = [
   { minutes: 1, title: "Finish with a favourite", detail: "Try a bounce-and-juggle or gently pop the ball off a thigh and catch it." }
 ];
 
+const trainingSessions = [
+  {
+    number: 2,
+    id: "first-touch-turning",
+    title: "First Touch & Turning",
+    description: "Practise receiving the ball, keeping it close and changing direction.",
+    drills: ["Toe Taps & Foundation", "Inside-Outside Touches", "Open Body First Touch", "Pull-Back Turns", "Gate Dribbling", "Turn & Burst"]
+  },
+  {
+    number: 3,
+    id: "passing-receiving",
+    title: "Passing & Receiving",
+    description: "Build accurate passes, a controlled first touch and movement with a partner.",
+    drills: ["Wall Passes", "One-Touch Returns", "Pass Through Gates", "First Touch into Space", "Pass & Move", "Accuracy Challenge"]
+  },
+  {
+    number: 4,
+    id: "shooting-finishing",
+    title: "Shooting & Finishing",
+    description: "Work on aiming, finishing after a dribble and shooting with both feet.",
+    drills: ["Target Shots", "Laces Finish", "Inside-Foot Finish", "Shoot After Dribble", "Left Foot / Right Foot", "Shooting Score Game"]
+  },
+  {
+    number: 5,
+    id: "agility-coordination",
+    title: "Agility & Coordination",
+    description: "Explore quick feet, balance, changes of direction and reaction games.",
+    drills: ["Ladder Feet", "Side Shuffles", "Hop & Stick", "Quick Turns", "Reaction Sprints", "Balance & Ball"]
+  }
+];
+
 export default function TrainAtHomePage() {
   return (
     <PublicShell>
@@ -60,9 +91,10 @@ export default function TrainAtHomePage() {
           <div>
             <Link href="/development" className="inline-flex min-h-11 items-center text-sm font-bold text-red-300 underline underline-offset-4">Player development</Link>
             <h1 className="mt-2 text-4xl font-black uppercase leading-none tracking-tight sm:text-6xl">Train at Home</h1>
-            <p className="mt-5 max-w-lg text-base leading-7 text-neutral-200">Five soccer games for girls ages 6–8. Build confidence with the ball through playful touches, quick reactions and simple footwork.</p>
+            <p className="mt-5 max-w-lg text-base leading-7 text-neutral-200">Illustrated training sessions for players age 8, plus five soccer games for girls ages 6–8. Build confidence through playful touches, quick reactions and simple footwork.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#session" className="btn btn-primary"><Clock3 size={18} aria-hidden="true" /> 15-minute session</a>
+              <a href="#sessions" className="btn btn-primary"><ArrowDown size={18} aria-hidden="true" /> Training sessions</a>
+              <a href="#session" className="btn border border-white/40 text-white"><Clock3 size={18} aria-hidden="true" /> 15-minute session</a>
               <a href="#drills" className="btn border border-white/40 text-white"><ArrowDown size={18} aria-hidden="true" /> Browse drills</a>
             </div>
           </div>
@@ -71,7 +103,49 @@ export default function TrainAtHomePage() {
       </section>
 
       <div className="container py-10 sm:py-14">
-        <section id="session" aria-labelledby="session-title" className="scroll-mt-24">
+        <section id="sessions" aria-labelledby="sessions-title" className="scroll-mt-24">
+          <h2 id="sessions-title" className="text-3xl font-black uppercase tracking-tight sm:text-4xl">At-home training sessions</h2>
+          <p className="mt-3 text-neutral-700">Choose a guide for a 15–20-minute practice. Open a diagram full size to read the instructions or download it for your next session.</p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {trainingSessions.map(training => {
+              const image = `/assets/train-at-home/sessions/session-${training.number}-${training.id}.webp`;
+              return (
+                <article id={`session-${training.number}`} key={training.id} className="card scroll-mt-24 overflow-hidden">
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-xl font-black">Session {training.number} — {training.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-neutral-700">{training.description}</p>
+                    <p className="mt-2 text-sm font-bold text-red-800">15–20 minutes · Age 8</p>
+                  </div>
+                  <a href={image} target="_blank" rel="noopener noreferrer" className="block" aria-label={`Open Session ${training.number} — ${training.title} diagram full size`}>
+                    <Image
+                      src={image}
+                      alt={`Six illustrated ${training.title.toLowerCase()} exercises, with instructions, practice goals and quick tips.`}
+                      width={1122}
+                      height={1402}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      quality={90}
+                      className="h-auto w-full"
+                    />
+                  </a>
+                  <div className="p-5 sm:p-6">
+                    <details>
+                      <summary className="min-h-11 cursor-pointer py-2 font-bold">Drills in this session</summary>
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-neutral-700">
+                        {training.drills.map(drill => <li key={drill}>{drill}</li>)}
+                      </ul>
+                    </details>
+                    <div className="mt-3 flex flex-wrap gap-3">
+                      <a href={image} target="_blank" rel="noopener noreferrer" className="btn btn-light" aria-label={`Open Session ${training.number} diagram full size`}>View full size</a>
+                      <a href={image} download className="btn btn-primary" aria-label={`Download Session ${training.number} diagram`}>Download diagram</a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="session" aria-labelledby="session-title" className="mt-12 scroll-mt-24">
           <h2 id="session-title" className="text-3xl font-black uppercase tracking-tight sm:text-4xl">15-minute home session</h2>
           <p className="mt-3 text-neutral-700">Grab a ball and a few markers. Let your player choose the footwork game.</p>
           <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
