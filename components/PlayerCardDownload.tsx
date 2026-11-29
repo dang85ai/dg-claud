@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Download } from "lucide-react";
+import { matchKits } from "@/lib/team-kits";
 import { endpoints } from "@/lib/api";
 import { SUPABASE_PUBLISHABLE_KEY, supabase } from "@/lib/supabase";
 
@@ -46,14 +47,14 @@ export function PlayerCardDownload({player,kit}:{player:CardPlayer;kit:Kit}){
   try{
    const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1200;
    const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Image export is unavailable in this browser.");
-   const dark="#0B0D12",accent=kit==="home"?"#D71930":"#E5E7EB";
+   const dark="#0B0D12",accent=matchKits[kit].accent;
    ctx.fillStyle=dark;ctx.fillRect(0,0,900,1200);
    ctx.fillStyle=accent;ctx.fillRect(0,0,900,22);
    ctx.fillStyle="#fff";ctx.font="900 38px Arial, sans-serif";ctx.textAlign="center";
    ctx.fillText("CALEDON UNITED FC",450,90);
    ctx.font="700 24px Arial, sans-serif";ctx.fillStyle="#D1D5DB";
    ctx.fillText("2018 GIRLS  •  2026–27 WINTER LEAGUE",450,130);
-   const art=await imageFrom(kit==="home"?"/roster/home-jersey-2026.webp":"/roster/away-jersey-2026.webp");
+   const art=await imageFrom(matchKits[kit].jerseyArtwork);
    ctx.save();ctx.beginPath();ctx.roundRect(45,163,810,745,30);ctx.clip();cover(ctx,art,45,163,810,745);ctx.restore();
    if(player.photo_id&&player.photo_consent){
     const portrait=await approvedPhoto(player.photo_id);

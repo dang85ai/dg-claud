@@ -9,6 +9,8 @@ import { endpoints, publicFetch } from "@/lib/api";
 import { TEAM_EMAIL } from "@/lib/team-config";
 import { trackPublicConversion } from "@/lib/analytics-events";
 
+import { matchKits } from "@/lib/team-kits";
+
 type ItemKey = "home" | "away" | "goalkeeper" | "track" | "jacket" | "backpack";
 type Selection = Record<ItemKey, boolean>;
 
@@ -37,8 +39,8 @@ export default function OrderPage() {
   const [emailCopyHref, setEmailCopyHref] = useState("");
 
   const items: { key: ItemKey; label: string; description: string }[] = [
-    { key: "home", label: "Home Match Kit", description: "Red jersey, black shorts and red socks" },
-    { key: "away", label: "Away Match Kit", description: "White jersey, black shorts and white socks" },
+    { key: "home", label: matchKits.home.title, description: matchKits.home.requestDescription },
+    { key: "away", label: matchKits.away.title, description: matchKits.away.requestDescription },
     { key: "goalkeeper", label: "Goalkeeper Kit", description: "Neon long-sleeved jersey, black shorts and neon socks" },
     { key: "track", label: "Track Suit", description: "Black training jacket and pants" },
     { key: "jacket", label: "Outdoor Jacket", description: "Black cold-weather jacket" },
@@ -186,14 +188,14 @@ export default function OrderPage() {
                         {selected[item.key] && (
                           <div className="grid gap-4 border-t border-neutral-200 bg-neutral-50 p-4 sm:grid-cols-2 sm:p-5">
                             {item.key === "home" && (<>
-                              <SizeField name="home_jersey_size" title="Red home jersey size" />
+                              <SizeField name="home_jersey_size" title="White home jersey size" />
                               <SizeField name="home_shorts_size" title="Black shorts size" />
-                              <SizeField name="home_socks_size" title="Red socks size" options={sockSizes} />
+                              <SizeField name="home_socks_size" title="White socks size" options={sockSizes} />
                             </>)}
                             {item.key === "away" && (<>
-                              <SizeField name="away_jersey_size" title="White away jersey size" />
+                              <SizeField name="away_jersey_size" title="Red away jersey size" />
                               <SizeField name="away_shorts_size" title="Black shorts size" />
-                              <SizeField name="away_socks_size" title="White socks size" options={sockSizes} />
+                              <SizeField name="away_socks_size" title="Red socks size" options={sockSizes} />
                             </>)}
                             {item.key === "goalkeeper" && (<>
                               <SizeField name="goalkeeper_jersey_size" title="Neon goalkeeper jersey size" />

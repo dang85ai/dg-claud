@@ -2,6 +2,7 @@
 
 import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import Image from "next/image";
+import { matchKits } from "@/lib/team-kits";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, LockKeyhole, RotateCcw, ShieldCheck, Shirt, Users } from "lucide-react";
 import { authedFetch, endpoints, publicFetch } from "@/lib/api";
@@ -137,7 +138,7 @@ function PlayerCard({ player, kit, privateAccess }: { player: Player; kit: Kit; 
         {!photoAllowed && (
           <div className="absolute inset-0">
             <Image
-              src={isHome ? "/roster/home-jersey-2026.webp" : "/roster/away-jersey-2026.webp"}
+              src={matchKits[kit].jerseyArtwork}
               alt=""
               fill
               unoptimized
@@ -149,12 +150,12 @@ function PlayerCard({ player, kit, privateAccess }: { player: Player; kit: Kit; 
         {photoAllowed && player.photo_id ? <ApprovedPortrait key={player.photo_id} id={player.photo_id} name={player.name} privateAccess={privateAccess} /> : null}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
-          <span className={`rounded-lg px-3 py-1.5 text-[10px] font-black uppercase tracking-[.16em] ${isHome ? "bg-[#D91B2B] text-white" : "bg-white text-neutral-950"}`}>{isHome ? "Home squad" : "Away squad"}</span>
+          <span className={`rounded-lg px-3 py-1.5 text-[10px] font-black uppercase tracking-[.16em] ${isHome ? "bg-white text-neutral-950" : "bg-[#D91B2B] text-white"}`}>{isHome ? "Home squad" : "Away squad"}</span>
           <span className="rounded-xl border border-white/20 bg-black/75 px-3 py-1.5 text-3xl font-black tabular-nums tracking-[-.06em] text-white shadow-lg sm:text-4xl">{number}</span>
         </div>
         <div className="absolute inset-x-0 bottom-0 p-5">
           <div className="mb-2 flex items-center gap-2">
-            <span className={`h-[3px] w-7 rounded-full ${isHome ? "bg-red-500" : "bg-white"}`} />
+            <span className={`h-[3px] w-7 rounded-full ${isHome ? "bg-white" : "bg-red-500"}`} />
             <span className="text-[10px] font-bold uppercase tracking-[.18em] text-white/80">Caledon United FC</span>
           </div>
           <h3 className="break-words text-xl font-black uppercase leading-tight text-white sm:text-2xl">{player.name}</h3>
@@ -321,11 +322,11 @@ export function RosterProfiles() {
           <div>
             <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[.2em] text-red-400"><Users size={16} aria-hidden="true" /> 2026–27 Squad</div>
             <h2 className="mt-3 text-3xl font-black uppercase tracking-tight sm:text-4xl">Our Players</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/65">Meet the team through approved player profiles. Select our red home or white away kit to view the official uniform artwork.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/65">Meet the team through approved player profiles. Select our white home or red away kit to view the official uniform artwork.</p>
           </div>
           <div className="inline-flex rounded-2xl border border-white/20 bg-white/10 p-1.5" role="group" aria-label="Select match kit">
-            <button type="button" aria-pressed={kit === "home"} onClick={() => setKit("home")} className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-xs font-black uppercase transition sm:text-sm ${kit === "home" ? "bg-[#D71930] text-white shadow-lg" : "text-white/75 hover:bg-white/10"}`}><Shirt size={17} aria-hidden="true" /> Home</button>
-            <button type="button" aria-pressed={kit === "away"} onClick={() => setKit("away")} className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-xs font-black uppercase transition sm:text-sm ${kit === "away" ? "bg-white text-neutral-950 shadow-lg" : "text-white/75 hover:bg-white/10"}`}><Shirt size={17} aria-hidden="true" /> Away</button>
+            <button type="button" aria-pressed={kit === "home"} onClick={() => setKit("home")} className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-xs font-black uppercase transition sm:text-sm ${kit === "home" ? "bg-white text-neutral-950 shadow-lg" : "text-white/75 hover:bg-white/10"}`}><Shirt size={17} aria-hidden="true" /> Home</button>
+            <button type="button" aria-pressed={kit === "away"} onClick={() => setKit("away")} className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-xs font-black uppercase transition sm:text-sm ${kit === "away" ? "bg-[#D71930] text-white shadow-lg" : "text-white/75 hover:bg-white/10"}`}><Shirt size={17} aria-hidden="true" /> Away</button>
           </div>
         </div>
 
@@ -365,13 +366,13 @@ export function RosterProfiles() {
           <aside className="self-start overflow-hidden rounded-[24px] bg-white text-neutral-950">
             <div className="border-b border-neutral-200 px-5 py-5">
               <p className="text-[10px] font-black uppercase tracking-[.2em] text-red-700">Official teamwear</p>
-              <h3 className="mt-1 text-xl font-black uppercase">{kit === "home" ? "Home Match Kit" : "Away Match Kit"}</h3>
-              <p className="mt-1 text-xs font-medium text-neutral-600">{kit === "home" ? "Red jersey · Black shorts · Red socks" : "White jersey · Black shorts · White socks"}</p>
+              <h3 className="mt-1 text-xl font-black uppercase">{matchKits[kit].title}</h3>
+              <p className="mt-1 text-xs font-medium text-neutral-600">{matchKits[kit].detail}</p>
             </div>
             <div className="bg-neutral-50">
               <Image
-                src={kit === "home" ? "/kit/home-match-kit-caledon-united-2026.jpg" : "/kit/away-match-kit-caledon-united-2026.jpg"}
-                alt={kit === "home" ? "Caledon United FC red home kit front and back" : "Caledon United FC white away kit front and back"}
+                src={matchKits[kit].image}
+                alt={matchKits[kit].alt}
                 width={1122}
                 height={1402}
                 sizes="(max-width: 1023px) 100vw, 300px"

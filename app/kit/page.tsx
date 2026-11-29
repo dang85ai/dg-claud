@@ -4,23 +4,11 @@ import { ArrowRight } from "lucide-react";
 import { PublicPageHero } from "@/components/PublicPageHero";
 import { PublicShell } from "@/components/PublicShell";
 
+import { matchKits } from "@/lib/team-kits";
+
 const kitItems = [
-  {
-    id: "home",
-    title: "Home Match Kit",
-    detail: "Red jersey · Black shorts · Red socks",
-    description: "Our red home strip, featuring black detailing, the Caledon United crest and illustrated name-and-number placement.",
-    image: "/kit/home-match-kit-caledon-united-2026.jpg",
-    alt: "Caledon United FC 2018 Girls home kit: red jersey, black shorts and red socks, with front and back views."
-  },
-  {
-    id: "away",
-    title: "Away Match Kit",
-    detail: "White jersey · Black shorts · White socks",
-    description: "Our white away strip with black accents and the matching Caledon United team crest.",
-    image: "/kit/away-match-kit-caledon-united-2026.jpg",
-    alt: "Caledon United FC 2018 Girls away kit: white jersey, black shorts and white socks, with front and back views."
-  },
+  { id: "home", ...matchKits.home },
+  { id: "away", ...matchKits.away },
   {
     id: "goalkeeper",
     title: "Goalkeeper Kit",

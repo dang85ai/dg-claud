@@ -29,7 +29,7 @@ export default function RosterPage() {
       <PublicPageHero banner="roster"
         eyebrow="Caledon United FC · 2018 Girls"
         title="Meet the Team"
-        copy="Get to know our 2026–27 squad and the people supporting them. Explore our red home and white away kit while respecting every family's photo and privacy choices."
+        copy="Get to know our 2026–27 squad and the people supporting them. Explore our white home and red away kit while respecting every family's photo and privacy choices."
       />
 
       <section className="section">
