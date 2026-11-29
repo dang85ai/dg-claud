@@ -21,3 +21,16 @@ export const matchKits = {
     accent: "#D71930"
   }
 } as const;
+
+export const goalkeeperKit = {
+  jerseyArtwork: "/roster/goalkeeper-jersey-2026.webp",
+  accent: "#C6F400"
+} as const;
+
+export function isGoalkeeper(position: string | null | undefined) {
+  return /^(gk|goalkeeper|goalie|goaly)$/i.test((position || "").replace(/[\s_-]+/g, ""));
+}
+
+export function playerKit(position: string | null | undefined, kit: keyof typeof matchKits) {
+  return isGoalkeeper(position) ? goalkeeperKit : matchKits[kit];
+}

@@ -2,7 +2,7 @@
 
 import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import Image from "next/image";
-import { matchKits } from "@/lib/team-kits";
+import { isGoalkeeper, matchKits, playerKit } from "@/lib/team-kits";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, LockKeyhole, RotateCcw, ShieldCheck, Shirt, Users } from "lucide-react";
 import { authedFetch, endpoints, publicFetch } from "@/lib/api";
@@ -123,6 +123,8 @@ function ApprovedPortrait({ id, name, privateAccess }: { id: string; name: strin
 
 function PlayerCard({ player, kit, privateAccess }: { player: Player; kit: Kit; privateAccess: boolean }) {
   const isHome = kit === "home";
+  const goalkeeper = isGoalkeeper(player.position);
+  const uniform = playerKit(player.position, kit);
   const photoAllowed = Boolean(player.photo_id && (privateAccess || player.photo_consent));
   const number = player.number === null ? "—" : String(player.number);
 
@@ -138,7 +140,7 @@ function PlayerCard({ player, kit, privateAccess }: { player: Player; kit: Kit; 
         {!photoAllowed && (
           <div className="absolute inset-0">
             <Image
-              src={matchKits[kit].jerseyArtwork}
+              src={uniform.jerseyArtwork}
               alt=""
               fill
               unoptimized
@@ -150,12 +152,12 @@ function PlayerCard({ player, kit, privateAccess }: { player: Player; kit: Kit; 
         {photoAllowed && player.photo_id ? <ApprovedPortrait key={player.photo_id} id={player.photo_id} name={player.name} privateAccess={privateAccess} /> : null}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-4">
-          <span className={`rounded-lg px-3 py-1.5 text-[10px] font-black uppercase tracking-[.16em] ${isHome ? "bg-white text-neutral-950" : "bg-[#D91B2B] text-white"}`}>{isHome ? "Home squad" : "Away squad"}</span>
+          <span className={`rounded-lg px-3 py-1.5 text-[10px] font-black uppercase tracking-[.16em] ${goalkeeper ? "bg-[#C6F400] text-neutral-950" : isHome ? "bg-white text-neutral-950" : "bg-[#D91B2B] text-white"}`}>{goalkeeper ? "Goalkeeper" : isHome ? "Home squad" : "Away squad"}</span>
           <span className="rounded-xl border border-white/20 bg-black/75 px-3 py-1.5 text-3xl font-black tabular-nums tracking-[-.06em] text-white shadow-lg sm:text-4xl">{number}</span>
         </div>
         <div className="absolute inset-x-0 bottom-0 p-5">
           <div className="mb-2 flex items-center gap-2">
-            <span className={`h-[3px] w-7 rounded-full ${isHome ? "bg-white" : "bg-red-500"}`} />
+            <span className="h-[3px] w-7 rounded-full" style={{ backgroundColor: uniform.accent }} />
             <span className="text-[10px] font-bold uppercase tracking-[.18em] text-white/80">Caledon United FC</span>
           </div>
           <h3 className="break-words text-xl font-black uppercase leading-tight text-white sm:text-2xl">{player.name}</h3>

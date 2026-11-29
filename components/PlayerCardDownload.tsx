@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Download } from "lucide-react";
-import { matchKits } from "@/lib/team-kits";
+import { isGoalkeeper, playerKit } from "@/lib/team-kits";
 import { endpoints } from "@/lib/api";
 import { SUPABASE_PUBLISHABLE_KEY, supabase } from "@/lib/supabase";
 
@@ -40,6 +40,7 @@ async function approvedPhoto(id:string):Promise<HTMLImageElement|null>{
 /** Download is only offered to authenticated managers or an approved linked guardian.
  * The server validates individual portrait access; private URLs are not embedded in files. */
 export function PlayerCardDownload({player,kit}:{player:CardPlayer;kit:Kit}){
+ const goalkeeper=isGoalkeeper(player.position),uniform=playerKit(player.position,kit);
  const [busy,setBusy]=useState(false),[status,setStatus]=useState("");
  async function download(){
   if(busy||!player.can_edit)return;
@@ -47,14 +48,14 @@ export function PlayerCardDownload({player,kit}:{player:CardPlayer;kit:Kit}){
   try{
    const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1200;
    const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Image export is unavailable in this browser.");
-   const dark="#0B0D12",accent=matchKits[kit].accent;
+   const dark="#0B0D12",accent=uniform.accent;
    ctx.fillStyle=dark;ctx.fillRect(0,0,900,1200);
    ctx.fillStyle=accent;ctx.fillRect(0,0,900,22);
    ctx.fillStyle="#fff";ctx.font="900 38px Arial, sans-serif";ctx.textAlign="center";
    ctx.fillText("CALEDON UNITED FC",450,90);
    ctx.font="700 24px Arial, sans-serif";ctx.fillStyle="#D1D5DB";
    ctx.fillText("2018 GIRLS  •  2026–27 WINTER LEAGUE",450,130);
-   const art=await imageFrom(matchKits[kit].jerseyArtwork);
+   const art=await imageFrom(uniform.jerseyArtwork);
    ctx.save();ctx.beginPath();ctx.roundRect(45,163,810,745,30);ctx.clip();cover(ctx,art,45,163,810,745);ctx.restore();
    if(player.photo_id&&player.photo_consent){
     const portrait=await approvedPhoto(player.photo_id);
@@ -68,12 +69,12 @@ export function PlayerCardDownload({player,kit}:{player:CardPlayer;kit:Kit}){
    ctx.fillText(player.name.toUpperCase(),450,1024);
    ctx.font="900 54px Arial, sans-serif";ctx.fillText(player.number===null?"NUMBER PENDING":"#"+String(player.number),450,1093);
    ctx.font="700 22px Arial, sans-serif";ctx.fillStyle="#BFC2C9";
-   ctx.fillText((player.position||"ROTATING POSITIONS").toUpperCase()+"   •   "+(kit==="home"?"HOME":"AWAY")+" KIT",450,1150);
+   ctx.fillText((player.position||"ROTATING POSITIONS").toUpperCase()+"   •   "+(goalkeeper?"GOALKEEPER":kit==="home"?"HOME":"AWAY")+" KIT",450,1150);
    const output=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/png"));
    if(!output)throw new Error("The player card could not be exported.");
    const url=URL.createObjectURL(output),a=document.createElement("a");
    try{
-    a.href=url;a.download="CUFC-"+player.name.replace(/[^A-Za-z0-9_-]/g,"-")+"-"+kit+"-2026-27.png";
+    a.href=url;a.download="CUFC-"+player.name.replace(/[^A-Za-z0-9_-]/g,"-")+"-"+(goalkeeper?"goalkeeper":kit)+"-2026-27.png";
     a.style.display="none";document.body.appendChild(a);a.click();a.remove();
    }finally{setTimeout(()=>URL.revokeObjectURL(url),1000);}
    setStatus("Download prepared.");
@@ -83,7 +84,7 @@ export function PlayerCardDownload({player,kit}:{player:CardPlayer;kit:Kit}){
  return <div className="border-t border-neutral-200 px-5 py-3">
   <button type="button" disabled={busy||!player.can_edit} onClick={()=>void download()}
    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-neutral-50 text-xs font-black uppercase text-neutral-900 hover:border-red-400 disabled:opacity-60">
-   <Download size={16} aria-hidden="true"/>{busy?"Preparing…":"Download "+(kit==="home"?"Home":"Away")+" Player Card"}
+   <Download size={16} aria-hidden="true"/>{busy?"Preparing…":"Download "+(goalkeeper?"Goalkeeper":kit==="home"?"Home":"Away")+" Player Card"}
   </button>
   {status?<p role="status" className="mt-2 text-xs text-neutral-600">{status}</p>:null}
  </div>;
