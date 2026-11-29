@@ -15,8 +15,11 @@ export type SponsorDirectoryEntry = {
 };
 
 const endpoint = `${SUPABASE_URL}/functions/v1/sponsor-directory`;
-let cache: { items: SponsorDirectoryEntry[]; expires: number } | null = null;
 let pending: Promise<SponsorDirectoryEntry[]> | null = null;
+export function notifySponsorDirectoryChanged() {
+  window.dispatchEvent(new Event("sponsors-changed"));
+  try { localStorage.setItem("sponsors-changed", String(Date.now())); } catch { /* Storage is optional. */ }
+}
 
 function safeWebsite(url: string | null): string | null {
   if (!url) return null;
@@ -35,7 +38,6 @@ function safeLogo(url: string | null): string | null {
 }
 
 function loadSponsors(): Promise<SponsorDirectoryEntry[]> {
-  if (cache && Date.now() < cache.expires) return Promise.resolve(cache.items);
   if (pending) return pending;
 
   pending = fetch(endpoint, {
@@ -48,7 +50,6 @@ function loadSponsors(): Promise<SponsorDirectoryEntry[]> {
     const items = (Array.isArray(body.sponsors) ? body.sponsors : [])
       .filter((item) => item && item.name && safeLogo(item.logo_path))
       .slice(0, 80);
-    cache = { items, expires: Date.now() + 60_000 };
     return items;
   }).finally(() => { pending = null; });
 
@@ -59,9 +60,27 @@ function useSponsorDirectory() {
   const [sponsors, setSponsors] = useState<SponsorDirectoryEntry[]>([]);
   useEffect(() => {
     let current = true;
-    loadSponsors().then((items) => { if (current) setSponsors(items); })
-      .catch(() => { if (current) setSponsors([]); });
-    return () => { current = false; };
+    const refresh = () => {
+      if (document.visibilityState === "hidden") return;
+      void loadSponsors().then((items) => { if (current) setSponsors(items); })
+        .catch(() => { if (current) setSponsors([]); });
+    };
+    const changed = () => { setSponsors([]); refresh(); };
+    const storage = (event: StorageEvent) => { if (event.key === "sponsors-changed") changed(); };
+    refresh();
+    const timer = window.setInterval(refresh, 15_000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("sponsors-changed", changed);
+    window.addEventListener("storage", storage);
+    return () => {
+      current = false;
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("sponsors-changed", changed);
+      window.removeEventListener("storage", storage);
+    };
   }, []);
   return sponsors;
 }

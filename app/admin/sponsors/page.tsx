@@ -16,6 +16,7 @@ import { PortalHeader } from "@/components/PortalHeader";
 import { SponsorshipOfferManager } from "@/components/SponsorshipOfferManager";
 import { authedFetch, endpoints } from "@/lib/api";
 import { supabase } from "@/lib/supabase";
+import { notifySponsorDirectoryChanged } from "@/components/SponsorLogoBanner";
 
 type Inquiry = {
   id: string;
@@ -135,6 +136,25 @@ export default function AdminSponsorsPage() {
     }
   }
 
+  async function setSponsorVisibility(sponsor: Sponsor) {
+    setBusy("visibility:" + sponsor.id);
+    setStatus("");
+    try {
+      const { data, error } = await supabase.from("sponsors")
+        .update({ active: !sponsor.active }).eq("id", sponsor.id).select("id,active").single();
+      if (error) throw error;
+      if (!data || data.active !== !sponsor.active) throw new Error("Sponsor visibility was not saved. Please refresh and try again.");
+      notifySponsorDirectoryChanged();
+      await load();
+      setStatus(sponsor.active
+        ? `${sponsor.name} removed from the public website. Their record and history are retained. Open pages refresh within 15 seconds.`
+        : `${sponsor.name} is active on the website again.`);
+    } catch (error) {
+      setStatus(error && typeof error === "object" && "message" in error
+        ? String(error.message) : "Unable to change sponsor visibility.");
+    } finally { setBusy(""); }
+  }
+
   async function saveSponsorBranding(id: string) {
     const draft = sponsorEdits[id];
     if (!draft) return;
@@ -161,6 +181,7 @@ export default function AdminSponsorsPage() {
       const { error } = await supabase.from("sponsors")
         .update({ website_url: website || null, logo_path: logo || null }).eq("id", id);
       if (error) throw error;
+      notifySponsorDirectoryChanged();
       await load();
       setStatus("Sponsor website and logo saved. The public banner refreshes automatically.");
     } catch (error) {
@@ -196,7 +217,7 @@ export default function AdminSponsorsPage() {
           </div>
         </div>
 
-        {status ? <div className="notice mt-6 text-sm">{status}</div> : null}
+        {status ? <div role="status" className="notice mt-6 text-sm">{status}</div> : null}
 
         <SponsorshipOfferManager />
 
@@ -346,14 +367,22 @@ export default function AdminSponsorsPage() {
         <section className="mt-10">
           <div className="flex items-center gap-3">
             <BadgeDollarSign className="text-red-600" />
-            <h2 className="text-3xl font-black uppercase">Active Sponsors</h2>
+            <h2 className="text-3xl font-black uppercase">Website Sponsors</h2>
           </div>
+          <p className="mt-3 text-sm text-neutral-600">Remove a sponsor from every public sponsor display, including the footer and kit pages. Their private record and history are kept here. Reactivate only when you want them published again.</p>
 
           <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {activeSponsors.length ? activeSponsors.map((sponsor) => (
+            {sponsors.length ? sponsors.map((sponsor) => (
               <article className="card p-5" key={sponsor.id}>
                 <div className="text-xs font-black uppercase text-red-600">{sponsor.sponsorship_level || "Sponsor"}</div>
                 <h3 className="mt-2 text-xl font-black">{sponsor.name}</h3>
+                <div className="mt-2 text-sm font-bold">{sponsor.active ? "Active on website" : "Inactive — hidden from website"}</div>
+                <button type="button" className={"btn mt-4 w-full " + (sponsor.active ? "btn-primary" : "btn-light")}
+                  disabled={busy !== ""}
+                  aria-label={`${sponsor.active ? "Remove from website" : "Reactivate on website"}: ${sponsor.name}`}
+                  onClick={() => void setSponsorVisibility(sponsor)}>
+                  {busy === "visibility:" + sponsor.id ? "Saving…" : sponsor.active ? "Remove from website" : "Reactivate on website"}
+                </button>
                 <div className="mt-4 text-2xl font-black">{money(sponsor.amount_cad)}</div>
                 <div className="mt-5 space-y-3 border-t border-neutral-200 pt-4">
                   <div className="text-xs font-black uppercase text-neutral-500">Public sponsor branding</div>
@@ -385,7 +414,7 @@ export default function AdminSponsorsPage() {
                 </div>
               </article>
             )) : (
-              <div className="card p-6 text-sm text-neutral-600">No active sponsor records yet.</div>
+              <div className="card p-6 text-sm text-neutral-600">No sponsor records yet.</div>
             )}
           </div>
         </section>
