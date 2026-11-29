@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
+import { loadPageVisibility } from "@/lib/page-visibility";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Team Kit Request",
@@ -8,6 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true, googleBot: { index: false, follow: true } }
 };
 
-export default function OrderLayout({ children }: { children: ReactNode }) {
+export default async function OrderLayout({ children }: { children: ReactNode }) {
+  if (!(await loadPageVisibility()).order) redirect("/");
   return children;
 }

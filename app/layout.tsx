@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
+import { PageVisibilityProvider } from "@/components/PageVisibility";
 import "./globals.css";
 import "./portal-consistency.css";
 
@@ -153,7 +154,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sportsTeamSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
       </head>
-      <body className={montserrat.className}>{children}<Analytics /></body>
+      <body className={montserrat.className}><PageVisibilityProvider>{children}</PageVisibilityProvider><Analytics /></body>
     </html>
   );
 }

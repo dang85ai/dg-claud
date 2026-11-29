@@ -5,6 +5,8 @@ import Image from "next/image";
 import { Menu, Shield, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { loadPublicAlbums } from "@/lib/public-media";
+import { usePageVisibility } from "@/components/PageVisibility";
+import { isPageEnabled } from "@/lib/page-visibility";
 
 const nav = [
   ["Team", "/roster"],
@@ -20,7 +22,8 @@ const nav = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [hasPublicAlbums, setHasPublicAlbums] = useState(false);
-  const links = hasPublicAlbums ? [...nav, ["Media", "/media"]] : nav;
+  const flags = usePageVisibility();
+  const links = (hasPublicAlbums ? [...nav, ["Media", "/media"]] : nav).filter(([, href]) => isPageEnabled(href, flags));
 
   useEffect(() => {
     let active = true;

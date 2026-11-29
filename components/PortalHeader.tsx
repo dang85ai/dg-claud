@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePageVisibility } from "@/components/PageVisibility";
+import { isPageEnabled } from "@/lib/page-visibility";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, LogOut, ShieldCheck, ExternalLink, Home, Users, CalendarDays, ClipboardList, BookOpenCheck, Shirt, Package, SlidersHorizontal, Camera, Heart, Wallet, Car, UserRound, Megaphone, MailCheck } from "lucide-react";
@@ -40,6 +42,7 @@ const managerGroups: Group[] = [
  {heading:"Team Operations",items:[
   {label:"Dashboard",href:"/admin",icon:Home},
   {label:"Team Operations",href:"/admin/operations",icon:SlidersHorizontal},
+  {label:"Website Pages",href:"/admin/operations#website-pages",icon:SlidersHorizontal},
   {label:"Player Administration",href:"/admin/players",icon:Users},
   {label:"Field & Formation",href:"/admin/formation",icon:ClipboardList},
   {label:"Spond",href:"/admin/spond",icon:CalendarDays},
@@ -115,7 +118,8 @@ export function PortalHeader({ title, isAdmin = false }: { title: string; isAdmi
  useEffect(()=>{if(drawer.current?.open)drawer.current.close();},[pathname]);
  const manager=roles.some(r=>r==="admin"||r==="manager");
  const showManagement=isAdmin&&manager;
- const groups=showManagement?managerGroups:parentGroups;
+ const flags=usePageVisibility();
+ const groups=(showManagement?managerGroups:parentGroups).map(group=>({...group,items:group.items.filter(item=>isPageEnabled(item.href,flags))}));
  async function signOut(){
   setError("");
   const result=await supabase.auth.signOut();

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import { FormEvent,useCallback,useEffect,useState } from "react";
 import { useParams,useRouter } from "next/navigation";
 import { PortalHeader } from "@/components/PortalHeader";

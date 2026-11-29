@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import { ArrowRight } from "lucide-react";
 import { PublicPageHero } from "@/components/PublicPageHero";
 import { PublicShell } from "@/components/PublicShell";
@@ -115,7 +115,7 @@ export default function KitPage() {
             </article>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="/order" className="btn btn-light">Open kit request</a>
+            <Link href="/order" className="btn btn-light">Open kit request</Link>
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import Image from "next/image";
 import { Instagram, Youtube } from "lucide-react";
 import { TEAM_EMAIL, TEAM_EMAIL_HREF } from "@/lib/team-config";

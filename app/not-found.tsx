@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import { CircleOff, CalendarDays, Shirt, Users, Mail } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
 

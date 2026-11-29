@@ -93,6 +93,19 @@ Deno.serve(async (req: Request) => {
     const secretKey = JSON.parse(secretKeysRaw)["default"];
     if (!secretKey) throw new Error("Server is not configured.");
 
+    if (kitRequest) {
+      const visibilityResponse = await fetch(`${supabaseUrl}/rest/v1/site_settings?key=eq.public_page_visibility&select=value`, {
+        headers: { apikey: secretKey }, cache: "no-store", signal: AbortSignal.timeout(5000)
+      });
+      const settings = visibilityResponse.ok ? await visibilityResponse.json() : [];
+      if (settings?.[0]?.value?.order !== true) {
+        return new Response(JSON.stringify({ error: "Kit requests are temporarily unavailable." }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" }
+        });
+      }
+    }
+
     const contactResponse = await fetch(`${supabaseUrl}/rest/v1/contact_submissions`, {
       method: "POST",
       headers: {

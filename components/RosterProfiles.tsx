@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, LockKeyhole, RotateCcw, ShieldCheck, Shirt, Users } from "lucide-react";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import { PublicPageHero } from "@/components/PublicPageHero";
 import { PublicShell } from "@/components/PublicShell";
 import { TEAM_EMAIL, TEAM_EMAIL_HREF } from "@/lib/team-config";

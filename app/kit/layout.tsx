@@ -1,5 +1,9 @@
 import { buildPageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
+import { loadPageVisibility } from "@/lib/page-visibility";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = buildPageMetadata({
   title: "Team Kit & Sizing",
@@ -8,6 +12,7 @@ export const metadata = buildPageMetadata({
   previewImage: { url: "/assets/social/kit.jpg", width: 1200, height: 630, alt: "Red home and white away Caledon United kits" }
 });
 
-export default function RouteLayout({ children }: { children: ReactNode }) {
+export default async function RouteLayout({ children }: { children: ReactNode }) {
+  if (!(await loadPageVisibility()).kit) redirect("/");
   return children;
 }

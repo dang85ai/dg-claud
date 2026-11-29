@@ -1,9 +1,13 @@
 import type { MetadataRoute } from "next";
+import { isPageEnabled, loadPageVisibility } from "@/lib/page-visibility";
+
+export const dynamic = "force-dynamic";
 
 const baseUrl = "https://caledonunited2018girls.ca";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const flags = await loadPageVisibility();
+  const entries: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/schedule`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/kit`, changeFrequency: "monthly", priority: 0.8 },
@@ -20,5 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/accessibility`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/photo-safety`, changeFrequency: "yearly", priority: 0.3 }
   ];
+  return entries.filter((entry) => isPageEnabled(new URL(entry.url).pathname, flags));
 }
 

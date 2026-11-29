@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import { ArrowRight, HeartHandshake, ShieldCheck, Shirt, Sparkles, Users } from "lucide-react";
 import { PublicPageHero } from "@/components/PublicPageHero";
 import { PublicShell } from "@/components/PublicShell";

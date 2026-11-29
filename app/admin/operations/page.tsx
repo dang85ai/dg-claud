@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { PortalHeader } from "@/components/PortalHeader";
 import { authedFetch, endpoints } from "@/lib/api";
 import { supabase } from "@/lib/supabase";
+import { WebsitePageManager } from "@/components/WebsitePageManager";
 
 type AdminDashboard = { roles: string[]; metrics: {
   active_players: number; guardians: number; pending_media: number; unpaid_kit_orders: number;
@@ -75,6 +76,7 @@ export default function OperationsPage() {
       <h1 className="mt-2 text-3xl font-black uppercase md:text-5xl">Team Operations</h1>
       <p className="mt-3 max-w-3xl text-sm text-neutral-600">Review incoming requests and open the tools you need to manage the team.</p>
       {status ? <div role="status" className="notice mt-5">{status}</div> : null}
+      {data ? <WebsitePageManager /> : null}
       {data ? <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
           ["Active Players", data.metrics.active_players], ["Guardians", data.metrics.guardians],

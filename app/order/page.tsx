@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 import { ArrowLeft, CheckCircle2, Mail, Send, ShieldCheck } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
 import { PublicPageHero } from "@/components/PublicPageHero";

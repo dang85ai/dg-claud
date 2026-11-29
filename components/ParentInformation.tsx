@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AvailablePageLink as Link } from "@/components/PageVisibility";
 
 export function CommunicationGuide() {
   return <section id="communications" className="card scroll-mt-28 p-6">
@@ -41,7 +41,7 @@ export function NewFamilyGuide() {
       <li><Link href="/request-invite" className="font-bold text-red-600 underline">Request a Parent Invite</Link> for portal access. Ask the <Link href="/contact" className="font-bold text-red-600 underline">team manager</Link> for the team&apos;s Spond invitation.</li>
       <li><Link href="/login" className="font-bold text-red-600 underline">Sign in to the Parent Portal</Link> and review private information and any requested forms.</li>
       <li><a href="https://sgoxywyhaketjmdmkzhm.supabase.co/functions/v1/team-calendar" className="font-bold text-red-600 underline">Add the team calendar</a>. Check Spond for changes; an imported calendar may need to be imported again to reflect updates.</li>
-      <li>Review the <Link href="/kit" className="font-bold text-red-600 underline">team kit</Link> and <Link href="/game-day" className="font-bold text-red-600 underline">equipment checklist</Link>.</li>
+      <li><Link href="/kit" className="font-bold text-red-600 underline">Review the team kit. </Link>Review the <Link href="/game-day" className="font-bold text-red-600 underline">equipment checklist</Link>.</li>
       <li>Confirm the venue, arrival time and footwear before the first session. Read the <Link href="/conduct" className="font-bold text-red-600 underline">team expectations</Link> and club safety resources below.</li>
     </ol>
   </section>;

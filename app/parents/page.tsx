@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { AvailablePageLink as Link, AvailablePage } from "@/components/PageVisibility";
 import { ClubResources, CommunicationGuide, NewFamilyGuide, WeatherGuide } from "@/components/ParentInformation";
 import {
   BookOpenCheck,
@@ -73,7 +73,7 @@ export default function ParentsPage() {
         <a href="#start-here" className="btn btn-light">Start here</a>
         <a href="#communications" className="btn btn-light">Spond &amp; communication</a>
         <a href="#game-day" className="btn btn-light">Game day</a>
-        <a href="#teamwear" className="btn btn-light">Kit &amp; requests</a>
+        <AvailablePage href="/kit"><a href="#teamwear" className="btn btn-light">Kit &amp; requests</a></AvailablePage>
         <a href="#weather" className="btn btn-light">Weather</a>
         <a href="#club-resources" className="btn btn-light">Club policies &amp; resources</a>
       </nav>

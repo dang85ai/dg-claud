@@ -112,6 +112,7 @@ export default function AdminPage() {
     { label: "Accounts", href: "/admin/accounts" },
     { label: "Email Notifications", href: "/admin/notifications" },
     { label: "Team Operations", href: "/admin/operations" },
+    { label: "Website Pages", href: "/admin/operations#website-pages" },
     { label: "Schedule", href: "/admin/manage#schedule" },
     { label: "Spond Import", href: "/admin/spond" },
     { label: "Attendance", href: "/admin/modules/attendance" },
