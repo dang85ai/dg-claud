@@ -53,7 +53,7 @@ check("components/PublicPageHero.tsx",["ApprovedPageBanner","asHeading"]);
 check("components/PortalHeader.tsx",["pageBanners","/portal","/portal/finances","/admin/finances","ApprovedPageBanner"]);
 check("app/page.tsx",['banner="home"',"NextMatchCard"]);
 check("components/NextMatchCard.tsx",["View Next 7 Days","/schedule#current-week"]);
-check("app/sponsors/page.tsx",['banner="sponsors"',"home-kit-preview"]);
+check("app/sponsors/page.tsx",['banner="sponsors"',"showSponsors={false}"]);
 for(const [path, key] of [
  ["app/about/page.tsx","about"],
  ["app/roster/page.tsx","roster"],

@@ -4,10 +4,10 @@ import { Instagram, Youtube } from "lucide-react";
 import { TEAM_EMAIL, TEAM_EMAIL_HREF } from "@/lib/team-config";
 import { SponsorLogoBanner } from "@/components/SponsorLogoBanner";
 
-export function Footer() {
+export function Footer({ showSponsors = true }: { showSponsors?: boolean }) {
   return (
     <footer className="mt-auto bg-black text-white">
-      <SponsorLogoBanner />
+      {showSponsors && <SponsorLogoBanner />}
       <div className="py-12">
       <div className="container grid gap-10 md:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
