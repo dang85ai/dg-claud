@@ -10,9 +10,9 @@ export function MatchDayShowcase() {
     const refresh = () => {
       clearTimeout(timer);
       setToday(torontoDateKey());
-      // Re-evaluate on the next wall-clock second: rolls over at Toronto midnight,
+      // Re-evaluate on the next wall-clock minute: rolls over at Toronto midnight,
       // including when daylight-saving time or the visitor's timezone differs.
-      timer = setTimeout(refresh, 1000 - Date.now() % 1000 + 20);
+      timer = setTimeout(refresh, 60000 - Date.now() % 60000 + 20);
     };
     const onVisible = () => { if (document.visibilityState === "visible") refresh(); };
     refresh();
