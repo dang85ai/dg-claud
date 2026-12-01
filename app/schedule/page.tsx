@@ -2,6 +2,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { CommunicationGuide, VenueGuide, WeatherGuide } from "@/components/ParentInformation";
 import { PublicPageHero } from "@/components/PublicPageHero";
 import { PublicShell } from "@/components/PublicShell";
+import { MatchDayShowcase } from "@/components/MatchDayShowcase";
 import { ScheduleEvents } from "@/components/ScheduleEvents";
 import {
   CalendarDays,
@@ -27,6 +28,8 @@ export default function SchedulePage() {
         title="Schedule & Events"
         copy="Public planning dates for the 2026–27 season."
       />
+
+      <MatchDayShowcase />
 
       <section className="py-4 sm:py-8">
         <div className="container">
