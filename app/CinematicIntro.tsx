@@ -4,9 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./splash.module.css";
 
-const seenKey = "caledon-cinematic-intro-v1";
+const seenKey = "caledon-cinematic-intro-v2";
+let seenThisSession = false;
 const reducedMotion = "(prefers-reduced-motion: reduce)";
-const splashTimeout = 30_000;
+const splashTimeout = 15_000;
 // Source frame 190 at 24 fps is where the ball covers the lens.
 const impactTime = 190 / 24;
 
@@ -115,17 +116,17 @@ export function CinematicIntro({ children, replayPage = false }: { children?: Re
     preference.addEventListener("change", updatePreference);
     const autostart = window.requestAnimationFrame(() => {
       if (replayPage) {
+        seenThisSession = true;
+        try { localStorage.setItem(seenKey, "1"); } catch { /* In-memory state prevents a redirect loop when storage is blocked. */ }
         if (!preference.matches) start(false);
         return;
       }
+      if (seenThisSession || window.location.hash || document.activeElement !== document.body) return;
       try {
         if (localStorage.getItem(seenKey)) return;
-        localStorage.setItem(seenKey, "1");
-      } catch {
-        return;
-      }
-      if (preference.matches || window.location.hash || document.activeElement !== document.body) return;
-      start(false);
+      } catch { /* The intro still works when persistent storage is unavailable. */ }
+      seenThisSession = true;
+      router.replace("/intro");
     });
 
     return () => {
@@ -133,7 +134,7 @@ export function CinematicIntro({ children, replayPage = false }: { children?: Re
       preference.removeEventListener("change", updatePreference);
       cleanup.current?.();
     };
-  }, [replayPage]);
+  }, [replayPage, router]);
 
   return (
     <>
