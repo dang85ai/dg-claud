@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./splash.module.css";
 
-const seenKey = "caledon-cinematic-intro-v2";
-let seenThisSession = false;
+// Reset on a full visit/refresh; survive client navigation back from the splash.
+let introVisitedThisDocument = false;
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 const splashTimeout = 15_000;
 // Source frame 190 at 24 fps is where the ball covers the lens.
@@ -33,7 +33,7 @@ export function CinematicIntro({ children, replayPage = false }: { children?: Re
     const modal = dialog.current;
     const player = video.current;
     if (!modal || !player || modal.open || typeof modal.showModal !== "function") return;
-    if (window.matchMedia(reducedMotion).matches) return;
+    if (!manual && window.matchMedia(reducedMotion).matches) return;
 
     const currentAttempt = ++attempt.current;
     const previousOverflow = document.body.style.overflow;
@@ -116,16 +116,12 @@ export function CinematicIntro({ children, replayPage = false }: { children?: Re
     preference.addEventListener("change", updatePreference);
     const autostart = window.requestAnimationFrame(() => {
       if (replayPage) {
-        seenThisSession = true;
-        try { localStorage.setItem(seenKey, "1"); } catch { /* In-memory state prevents a redirect loop when storage is blocked. */ }
+        introVisitedThisDocument = true;
         if (!preference.matches) start(false);
         return;
       }
-      if (seenThisSession || window.location.hash || document.activeElement !== document.body) return;
-      try {
-        if (localStorage.getItem(seenKey)) return;
-      } catch { /* The intro still works when persistent storage is unavailable. */ }
-      seenThisSession = true;
+      if (introVisitedThisDocument || window.location.hash) return;
+      introVisitedThisDocument = true;
       router.replace("/intro");
     });
 
@@ -152,10 +148,9 @@ export function CinematicIntro({ children, replayPage = false }: { children?: Re
             ref={replay}
             type="button"
             className={styles.replay}
-            hidden={!motionAllowed}
             onClick={() => start(true)}
           >
-            Replay Intro
+            {motionAllowed ? "Replay Intro" : "Play Intro Video"}
           </button>
           {children}
         </div>
