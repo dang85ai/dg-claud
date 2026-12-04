@@ -53,3 +53,13 @@ if (heroHash !== expectedHeroHash) {
 await writeFile(path.join(heroOutputDir, "home-hero.webp"), heroBytes);
 
 console.log(`Materialized ${groups.size} sponsorship assets and homepage hero image.`);
+
+// Preserve the original match video byte-for-byte; fail the build on missing parts.
+const warmupSourceDir = path.join(process.cwd(), "assets", "warmup-base64");
+const warmupParts = (await readdir(warmupSourceDir)).filter((name) => /^warmup\.mp4\.\d{3}\.b64$/.test(name)).sort();
+const warmupEncoded = await Promise.all(warmupParts.map((part) => readFile(path.join(warmupSourceDir, part), "utf8")));
+const warmupBytes = Buffer.from(warmupEncoded.join(""), "base64");
+const warmupHash = createHash("sha256").update(warmupBytes).digest("hex");
+if (warmupHash !== "09314763e08017e9d7ff75a1665bd5ec6b34ca46bdf743e07cfa9e317efaeaec") throw new Error("Warm-up video checksum mismatch.");
+await mkdir(path.join(process.cwd(), "public", "videos"), { recursive: true });
+await writeFile(path.join(process.cwd(), "public", "videos", "caledon-georgetown-warmup-20261128.mp4"), warmupBytes);
