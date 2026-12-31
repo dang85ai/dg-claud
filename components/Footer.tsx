@@ -25,7 +25,7 @@ export function Footer({ showSponsors = true }: { showSponsors?: boolean }) {
         <div>
           <div className="font-black uppercase tracking-wide">Contact</div>
           <a href={TEAM_EMAIL_HREF} className="mt-3 block text-sm font-bold hover:text-red-400">{TEAM_EMAIL}</a>
-          <a href="https://www.instagram.com/caledonunitedfc2018girls/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white/80 hover:text-red-400"><Instagram size={20} aria-hidden="true"/> @caledonunitedfc2018girls</a>
+          <a href="https://www.instagram.com/caledonsoccergirls/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white/80 hover:text-red-400"><Instagram size={20} aria-hidden="true"/> @caledonsoccergirls</a>
           <a href="https://www.youtube.com/@CaledonUnited2018Girls" target="_blank" rel="noopener noreferrer" className="mt-3 flex min-h-11 items-center gap-2 text-sm font-bold text-white/80 hover:text-red-400"><Youtube size={20} aria-hidden="true" /> Team YouTube Channel</a>
         </div>
 

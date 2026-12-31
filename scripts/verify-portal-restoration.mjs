@@ -34,7 +34,7 @@ check("components/RosterWorkspace.tsx",["PendingRosterPhotoReview","photo.review
 check("components/RosterProfiles.tsx",["ApprovedPortrait","PlayerCardDownload","photo_consent","privateAccess","FormationPitch"]);
 check("components/PlayerCardDownload.tsx",["player.can_edit","private=true","photo_consent","Home","Away"]);
 check("components/PortalHeader.tsx",["portal-sidebar","portal-drawer","Switch to Management","/portal/activity/attendance","/admin/modules/schedule","/portal/conduct","/admin/conduct"]);
-check("components/Footer.tsx",["instagram.com/caledonunitedfc2018girls","/conduct"]);
+check("components/Footer.tsx",["instagram.com/caledonsoccergirls","/conduct"]);
 check("components/TeamFinance.tsx",["team_finance_settings","team_budget_lines","team_transactions"]);
 check("components/MediaLibrary.tsx",["media-api","privateMode"]);
 check("netlify.toml",["for = \"/portal/*\"","for = \"/admin/*\"","Cache-Control = \"private, no-store\""]);
