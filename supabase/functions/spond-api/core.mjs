@@ -62,7 +62,9 @@ export async function connectionAction(input, credentials, fetcher = fetch) {
   };
   const selected = groups.find(g => g.id === input.group_id);
   if (!selected) fail('group_forbidden', 'This Spond account cannot access the selected group.', 403);
-  const params = new URLSearchParams({ groupId: selected.id, max: '100', scheduled: 'true', includeHidden: 'false' });
+  // Hidden events are opt-in for a manager's read-only preview only.
+  // runSync never supplies this flag, so imports retain includeHidden=false.
+  const params = new URLSearchParams({ groupId: selected.id, max: '100', scheduled: 'true', includeHidden: input.include_hidden === true ? 'true' : 'false' });
   const events = await upstream(fetcher, 'sponds/?' + params, { headers });
   if (!Array.isArray(events) || events.length > 100) fail('invalid_response', 'Spond returned an unexpected event list.');
   const seen = new Set();
@@ -80,7 +82,7 @@ export async function connectionAction(input, credentials, fetcher = fetch) {
       cancelled: e.cancelled === true };
   });
   return { ok: true, read_only: true, group: { id: selected.id, name: text(selected.name) },
-    checked_at: new Date().toISOString(), events: preview, possibly_truncated: events.length === 100,
+    checked_at: new Date().toISOString(), events: preview, includes_hidden: input.include_hidden === true, possibly_truncated: events.length === 100,
     warning: events.length === 100 ? 'Spond returned the 100-event limit. This preview may be incomplete.' : null };
 }
 

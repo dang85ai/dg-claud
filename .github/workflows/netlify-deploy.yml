@@ -17,7 +17,9 @@ jobs:
         with:
           node-version: 22.13
       - name: Verify Spond origin allowlist
-        run: node supabase/functions/spond-api/origins.test.mjs
+        run: |
+          node supabase/functions/spond-api/origins.test.mjs
+          node supabase/functions/spond-api/hidden-preview.test.mjs
       - run: npm install
       - run: npm run build
       - name: Deploy to Netlify

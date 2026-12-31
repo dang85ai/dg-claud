@@ -54,7 +54,7 @@ export function SpondLivePanel() {
       } else if (task === "preview") {
         setEvents(response.events || []);
         setTruncated(Boolean(response.possibly_truncated));
-        setStatus("Read-only event preview loaded. This does not change the team calendar.");
+        setStatus(extra.include_hidden === true ? "Read-only preview including hidden events loaded. No events have been imported or published. Run Sync Now still uses the normal feed." : "Read-only event preview loaded. This does not change the team calendar.");
       } else {
         await refresh();
         setStatus(task === "sync_now" ? "Spond sync request completed. Review your calendar for event types." : "Spond sync setting updated.");
@@ -86,7 +86,7 @@ export function SpondLivePanel() {
         <label><span className="field-label">Connected Spond group</span><select className="field" value={selectedGroup} onChange={(e) => { setSelectedGroup(e.target.value); setEvents(null); }}>
           {groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
         </select></label>
-        <button className="btn btn-light" disabled={busy || !selectedGroup} onClick={() => void perform("preview", { group_id: selectedGroup })}>Preview Events</button>
+        <div className="flex flex-wrap gap-3"><button className="btn btn-light" disabled={busy || !selectedGroup} onClick={() => void perform("preview", { group_id: selectedGroup })}>Preview Events</button><button className="btn btn-light" disabled={busy || !selectedGroup} onClick={() => void perform("preview", { group_id: selectedGroup, include_hidden: true })}>Preview Including Hidden (Read Only)</button></div>
       </div> : null}
 
       {sync ? <div className="mt-6 rounded-2xl border border-neutral-200 p-4">
